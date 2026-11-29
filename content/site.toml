@@ -563,8 +563,8 @@ what = "An offline flashcard app for AQA AS Biology and Chemistry"
 evidence = "real"
 status = "Live at paingheinhtet.com/as-cards since November 2026. Installs on iPhone and iPad from Safari."
 checked = 2026-11-29
-summary = "A revision app I built for a Year 12 student. At AS level most lost marks are about wording, not ideas: the answer is roughly right but misses the phrase the mark scheme pays for. So each of the 1,208 cards is tied to a specification point and shows the wording AQA mark schemes credit, split into numbered mark points, plus the mistake the examiners' reports say students make on that question. The student ticks the points they actually got, the app suggests a rating, and a spaced-repetition scheduler decides when the card comes back; cards answered wrong are bookmarked automatically. I designed and built the app and directed the research: the cards were drafted by AI research agents I briefed to read AQA mark schemes from 2016 to 2023, the examiners' reports and the live specifications, and I spot-checked samples against those sources. It works fully offline, keeps progress only on the device, and can back up progress to a file or send a progress report by message."
-tools = "JavaScript, HTML, CSS, Service Worker, Python, Blender, LaTeX"
+summary = "A revision app I built for a Year 12 student. At AS level most lost marks are about wording, not ideas: the answer is roughly right but misses the phrase the mark scheme pays for. So each of the 1,208 cards is tied to a specification point and shows the wording AQA mark schemes credit, split into numbered mark points, plus the mistake the examiners' reports say students make on that question. The student ticks the points they actually got, the app suggests a rating, and a spaced-repetition scheduler decides when the card comes back; cards answered wrong are bookmarked automatically. I designed the app and directed the research: the cards were drafted from AQA mark schemes from 2016 to 2023, the examiners' reports and the live specifications, and I spot-checked samples against those sources. It works fully offline, keeps progress only on the device, and can back up progress to a file or send a progress report by message. It also uses machine learning, all on the phone: a trained marker ticks the mark points a typed answer earns, and the review schedule adapts to how fast the student forgets. The ML follows a staged pipeline (split by card, nested cross-validation, a test set scored once), and the report states plainly that the marker was trained on synthetic answers, not real student work."
+tools = "JavaScript, HTML, CSS, Service Worker, Python, scikit-learn, ONNX Runtime, transformers.js, Blender, LaTeX"
 
   [[project.fact]]
   label = "Cards"
@@ -577,13 +577,16 @@ tools = "JavaScript, HTML, CSS, Service Worker, Python, Blender, LaTeX"
   value = "Specification reference, model answer, numbered mark points with the scoring words in bold, the trap examiners report, how often it is examined, and a labelled 3D render where a shape or structure helps"
   [[project.fact]]
   label = "Studying"
-  value = "SM-2 spaced repetition, self-marking that suggests a rating, swipe to grade, automatic bookmarks for missed cards, topic and most-examined filters"
+  value = "FSRS-4.5 spaced repetition fitted to the student's own review history (it replaced SM-2), self-marking that suggests a rating, swipe to grade, automatic bookmarks for missed cards, topic and most-examined filters"
+  [[project.fact]]
+  label = "Auto-marker"
+  value = "Logistic regression on MiniLM sentence similarity and scoring-word features, run in the browser. On **52** cards it never saw: **90%** of its ticks are right and it ticks **6.7%** of unearned marks, against 14.4% for the hand-set rule it replaced, while catching 68% of earned marks. Trained and tested on 1,000 synthetic answers with synthetic examiner labels, so accuracy on real students is not known yet; the student's own corrections retune it on the device"
   [[project.fact]]
   label = "Progress"
   value = "Streak, reviews per day, cards learned over time, a 14-day due forecast and mastery per topic; backup and restore to a file; a text report to send to a parent or tutor"
   [[project.fact]]
   label = "Build"
-  value = "One HTML file, no framework and no account. A service worker caches all **81** files so it runs offline; separate iPhone and iPad layouts"
+  value = "One HTML file, no framework and no account. A service worker caches all **85** files so it runs offline; separate iPhone and iPad layouts"
 
   [[project.link]]
   label = "Open the app"
@@ -591,6 +594,9 @@ tools = "JavaScript, HTML, CSS, Service Worker, Python, Blender, LaTeX"
   [[project.link]]
   label = "Code"
   href = "https://github.com/Pai-88/as-cards"
+  [[project.link]]
+  label = "ML report"
+  href = "https://github.com/Pai-88/as-cards/blob/main/docs/ml-report.md"
 
   [[project.figure]]
   src = "assets/img/recall_app.webp"
