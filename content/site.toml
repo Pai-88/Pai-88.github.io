@@ -556,6 +556,49 @@ tools = "KiCad, ngspice, CadQuery, Python, PlatformIO"
   caption = "Rev B. KiCad render."
 
 [[project]]
+id = "recall"
+tier = "software"
+name = "Recall"
+what = "An offline flashcard app for AQA AS Biology and Chemistry"
+evidence = "real"
+status = "Live at paingheinhtet.com/as-cards since November 2026. Installs on iPhone and iPad from Safari."
+checked = 2026-11-29
+summary = "A revision app I built for a Year 12 student. At AS level most lost marks are about wording, not ideas: the answer is roughly right but misses the phrase the mark scheme pays for. So each of the 1,208 cards is tied to a specification point and shows the wording AQA mark schemes credit, split into numbered mark points, plus the mistake the examiners' reports say students make on that question. The student ticks the points they actually got, the app suggests a rating, and a spaced-repetition scheduler decides when the card comes back; cards answered wrong are bookmarked automatically. I designed and built the app and directed the research: the cards were drafted by AI research agents I briefed to read AQA mark schemes from 2016 to 2023, the examiners' reports and the live specifications, and I spot-checked samples against those sources. It works fully offline, keeps progress only on the device, and can back up progress to a file or send a progress report by message."
+tools = "JavaScript, HTML, CSS, Service Worker, Python, Blender, LaTeX"
+
+  [[project.fact]]
+  label = "Cards"
+  value = "**1,208**: Chemistry 581 (physical 261, inorganic 116, organic 204) and Biology 627 across AS Topics 1 to 4"
+  [[project.fact]]
+  label = "Sources"
+  value = "AQA mark schemes 2016 to 2023 for papers 7404/1, 7404/2, 7401/1 and 7401/2, examiners' reports 2017 to 2023, and the 7404 and 7401 specifications. Questions are paraphrased, never copied"
+  [[project.fact]]
+  label = "On each card"
+  value = "Specification reference, model answer, numbered mark points with the scoring words in bold, the trap examiners report, how often it is examined, and a labelled 3D render where a shape or structure helps"
+  [[project.fact]]
+  label = "Studying"
+  value = "SM-2 spaced repetition, self-marking that suggests a rating, swipe to grade, automatic bookmarks for missed cards, topic and most-examined filters"
+  [[project.fact]]
+  label = "Progress"
+  value = "Streak, reviews per day, cards learned over time, a 14-day due forecast and mastery per topic; backup and restore to a file; a text report to send to a parent or tutor"
+  [[project.fact]]
+  label = "Build"
+  value = "One HTML file, no framework and no account. A service worker caches all **81** files so it runs offline; separate iPhone and iPad layouts"
+
+  [[project.link]]
+  label = "Open the app"
+  href = "https://paingheinhtet.com/as-cards/"
+  [[project.link]]
+  label = "Code"
+  href = "https://github.com/Pai-88/as-cards"
+
+  [[project.figure]]
+  src = "assets/img/recall_app.webp"
+  kind = "frame"
+  alt = "Two iPhone screens of the Recall app on a dark background. Left: the Today screen with the greeting Good afternoon, Chemistry and Biology tabs, a daily goal ring at 0 of 40, 20 new cards to learn, a copper Start 20 cards button, Bookmarked and Quick quiz rows, and a topics list. Right: a chemistry card asking for the shape and bond angle of NH3, the model answer pyramidal 107 degrees, three mark points with two ticked and a score of 2 of 3, and rating buttons Again, Hard, Good and Easy with Hard highlighted above a Next button"
+  caption = "Left: the Today screen. Right: a card after two of its three mark points were ticked; the app suggests Hard. Screenshots from the app."
+
+[[project]]
 id = "wavelab"
 tier = "software"
 name = "Wave Lab"
